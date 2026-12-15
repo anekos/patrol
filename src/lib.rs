@@ -81,7 +81,7 @@ impl<T: Send + Clone + 'static> Patrol<T> {
         for target in &self.targets {
             let watching_path = Rc::new(target.watching_path().to_path_buf());
             if !watched.contains_key(&*watching_path) {
-                let wd = Rc::new(ino.add_watch(&*watching_path, target_events)?);
+                let wd = Rc::new(ino.watches().add(&*watching_path, target_events)?);
                 wd_to_path.insert(wd.clone(), watching_path.clone());
                 watched.insert(watching_path, wd);
             }
@@ -117,7 +117,7 @@ impl<T: Send + Clone + 'static> Patrol<T> {
 
                         if self.config.watch_new_directory && event.mask == EventMask::CREATE | EventMask::ISDIR {
                             if !watched.contains_key(&path) {
-                                let wd = Rc::new(ino.add_watch(&path, target_events)?);
+                                let wd = Rc::new(ino.watches().add(&path, target_events)?);
                                 let path = Rc::new(path.clone());
 
                                 watched.insert(path.clone(), wd.clone());
