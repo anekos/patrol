@@ -1,5 +1,5 @@
 
-use failure::Fail;
+use thiserror::Error;
 
 
 
@@ -8,19 +8,19 @@ pub type PatrolResultU = Result<(), PatrolError>;
 
 
 
-#[derive(Fail, Debug)]
+#[derive(Error, Debug)]
 pub enum PatrolError {
-    #[fail(display = "Channel lost")]
+    #[error("Channel lost")]
     Channel,
-    #[fail(display = "IO Error: {}", 0)]
+    #[error("IO Error: {0}")]
     Io(std::io::Error),
-    #[fail(display = "No filename")]
+    #[error("No filename")]
     NoFilename,
-    #[fail(display = "Invalid number: {}", 0)]
+    #[error("Invalid number: {0}")]
     NumberFormat(std::num::ParseIntError),
-    #[fail(display = "Filepath encoding is invalid")]
+    #[error("Filepath encoding is invalid")]
     FilepathEncoding,
-    #[fail(display = "Void")]
+    #[error("Void")]
     Void,
 }
 
